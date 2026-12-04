@@ -58,7 +58,7 @@ class AdminServices {
         return {
             status: 200,
             message: "Admin updated successfully",
-            data: updated.rows[0]
+            data: updated.rows
         };
     }
 

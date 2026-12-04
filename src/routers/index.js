@@ -1,3 +1,3 @@
 import adminRouter from "./admins.js";
-
-export default {adminRouter};
+import teacherRouter from "./teachers.js";
+export default {adminRouter, teacherRouter};

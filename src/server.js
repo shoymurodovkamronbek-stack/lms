@@ -1,18 +1,19 @@
 import express from "express";
 import { config } from "dotenv";
 import adminRouter from "./routers/admins.js";
-
+import teacherRouter from "./routers/teachers.js";
 config();
 
 const app = express();
 
-// JSON ma'lumotlarni o'qish uchun middleware
 app.use(express.json());
 
-// Routerlarni ulash
-app.use(adminRouter);
+app.use("/api/v1/admins", adminRouter);
+app.use("/api/v1/teachers", teacherRouter);
 
-const PORT = process.env.PORT || 2323;
+app.use(teacherRouter);
+
+const PORT = process.env.PORT || 2323; 
 app.listen(PORT, () => 
     console.log("Server is running on port " + PORT)
 );
