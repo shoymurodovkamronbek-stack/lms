@@ -1,3 +1,10 @@
+import { Router } from "express";
 import adminRouter from "./admins.js";
 import teacherRouter from "./teachers.js";
-export default {adminRouter, teacherRouter};
+
+const router = Router();
+
+router.use(adminRouter);
+router.use(teacherRouter);
+
+export default router;
